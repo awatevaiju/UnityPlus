@@ -1,5 +1,5 @@
 // Generates public/og.png (1200×630 social preview) at build time.
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { createElement as h } from "react";
 import { ImageResponse } from "next/og.js";
 
@@ -35,5 +35,6 @@ const img = new ImageResponse(
   { width: 1200, height: 630 },
 );
 
+await mkdir(new URL("../public/", import.meta.url), { recursive: true });
 await writeFile(new URL("../public/og.png", import.meta.url), Buffer.from(await img.arrayBuffer()));
 console.log("og.png written");
