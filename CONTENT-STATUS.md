@@ -12,7 +12,7 @@ All copy lives in `src/content/site.ts`. Every value carries a status:
 
 | Item | Status | Where it appears | Action |
 |---|---|---|---|
-| Exact registered company name | draft | Everywhere | Questionnaire has one inconsistent spelling. Verify "UnityPlus Networks Limited" against Companies House. |
+| Exact registered company name | draft | Everywhere | Client confirmed the spelling **UnityPlus** (capital P), already used site-wide. Still verify "UnityPlus Networks Limited" against the Companies House record before launch. |
 | Company registration number | **pending** | Footer statutory block, JSON-LD | Supply from Companies House. Set `legal.companyNumber`. |
 | Registered office address | **pending** | Footer statutory block, JSON-LD | Supply. Set `legal.registeredOffice`. |
 | VAT number | **pending** | Hidden until confirmed | Supply only if VAT-registered. Otherwise leave `null`. |
@@ -21,7 +21,7 @@ All copy lives in `src/content/site.ts`. Every value carries a status:
 | Production domain | **pending** | Canonical, OG, sitemap, robots, JSON-LD | Build with `SITE_URL=https://… npm run build`. Falls back to `example.com`. |
 | Privacy Policy | **pending** | `/privacy/` | The page currently says the policy is being finalised. Replace with approved text. |
 | Terms of Use | **pending** | `/terms/` | As above. |
-| Official logo | supplied | Nav, footer, legal pages, favicon, OG image | Supplied as a raster PNG inside an SVG (962×213). Ask for a true vector SVG for sharper rendering. Lockup reads "Unityplus" (lower-case p) — confirm the intended brand spelling. |
+| Official logo | supplied | Nav, footer, legal pages, favicon, OG image | Supplied as a raster PNG inside an SVG (962×213). Ask for a true vector SVG for sharper rendering. Lockup reads "Unityplus" (lower-case p), but the client confirmed **UnityPlus** — request corrected artwork from the designer. |
 | TeraSnow product imagery | **pending** | TeraSnow showcase | Could not be retrieved (terasnow.com unreachable from the build sandbox). Add files to `public/images/terasnow/` and set `terasnow.image`. Until then the stage shows abstract light only and does **not** depict the product. |
 
 ## Drafted copy requiring sign-off

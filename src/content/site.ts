@@ -35,13 +35,13 @@ export const isConfirmed = <T,>(f: Field<T>): f is Field<T> & { value: T } =>
 
 export const legal = {
   /**
-   * Exact registered name. The questionnaire contains one inconsistent
-   * spelling — verify against the Companies House record before launch.
+   * Exact registered name. Client confirmed the spelling "UnityPlus"
+   * (capital P); still verify against the Companies House record before launch.
    */
   name: {
     value: "UnityPlus Networks Limited",
     status: "draft",
-    note: "Verify exact spelling against Companies House record.",
+    note: "Spelling UnityPlus confirmed by client; verify against Companies House.",
   } as Field,
   jurisdiction: {
     value: "Registered in England and Wales",
