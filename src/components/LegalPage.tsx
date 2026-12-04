@@ -12,8 +12,8 @@ export default function LegalPage({ title, children }: { title: string; children
     <>
       <header className="bg-navy-900 text-white">
         <div className="shell flex h-[var(--nav-h)] items-center justify-between">
-          <Link href="/" className="text-[1.15rem]" aria-label={`${legal.name.value} — home`}>
-            <Wordmark />
+          <Link href="/" className="flex items-center" aria-label={`${legal.name.value} — home`}>
+            <Wordmark className="h-8 sm:h-9" />
           </Link>
           <Link href="/" className="u-link text-[0.94rem] text-white/85">
             ← Back to home

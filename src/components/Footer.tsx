@@ -27,11 +27,11 @@ export default function Footer({ base = "" }: { base?: string }) {
       <div className="shell">
         <div className="grid-12 gap-y-14">
           <div className="col-span-12 lg:col-span-4">
-            <a href={`${base}#top`} className="inline-block text-2xl" aria-label={`${legal.name.value} — home`}>
-              <Wordmark />
+            <a href={`${base}#top`} className="inline-block" aria-label={`${legal.name.value} — home`}>
+              <Wordmark className="h-12 md:h-14" />
             </a>
             <p className="mt-6 max-w-[20rem] text-white/70">
-              Privacy, engineered. <span className="serif-accent text-[1.15em] text-white">Built in Britain.</span>
+              Privacy, engineered. <span className="serif-accent text-[1.15em] text-white">Developed in Britain.</span>
             </p>
           </div>
 

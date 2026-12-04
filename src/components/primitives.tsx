@@ -110,19 +110,40 @@ export const vars = (v: Record<string, string | number>): Style => {
   return out;
 };
 
-/* ── Wordmark (typographic placeholder until an official logo is supplied) ─ */
+/* ── Logo ─────────────────────────────────────────────────────────────────
+ * Official UnityPlus Networks lockup. Two renditions are stacked so the nav
+ * can cross-fade between them as it moves over light and dark sections:
+ *   tone="dark"  → for dark backgrounds (white lettering)
+ *   tone="light" → for light backgrounds (original dark lettering)
+ * Decorative here: every usage sits inside a link that carries an aria-label.
+ */
 
-export function Wordmark({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
-  const text = tone === "dark" ? "text-white" : "text-navy";
+const LOGO_RATIO = "962 / 213";
+
+export function Wordmark({ className = "h-9", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+  const img = "absolute inset-0 h-full w-full transition-opacity duration-500";
   return (
-    <span className={`inline-flex items-center gap-2.5 ${text} ${className}`}>
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[1.15em] w-[1.15em] shrink-0">
-        <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M12 6.5v11M6.5 12h11" stroke="#00ffff" strokeWidth="2.2" />
-      </svg>
-      <span className="font-semibold tracking-[-0.035em]">
-        UnityPlus<span className="sr-only"> Networks Limited</span>
-      </span>
+    <span className={`relative inline-block align-middle ${className}`} style={{ aspectRatio: LOGO_RATIO }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/unityplus-logo-light.png"
+        alt=""
+        aria-hidden="true"
+        width={962}
+        height={213}
+        decoding="async"
+        className={`${img} ${tone === "dark" ? "opacity-100" : "opacity-0"}`}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/unityplus-logo-dark.png"
+        alt=""
+        aria-hidden="true"
+        width={962}
+        height={213}
+        decoding="async"
+        className={`${img} ${tone === "light" ? "opacity-100" : "opacity-0"}`}
+      />
     </span>
   );
 }

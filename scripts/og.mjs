@@ -1,7 +1,9 @@
 // Generates public/og.png (1200×630 social preview) at build time.
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createElement as h } from "react";
 import { ImageResponse } from "next/og.js";
+
+const logo = `data:image/png;base64,${(await readFile(new URL("../public/brand/unityplus-logo-light.png", import.meta.url))).toString("base64")}`;
 
 const box = (style, ...children) => h("div", { style: { display: "flex", ...style } }, ...children);
 
@@ -16,14 +18,7 @@ const img = new ImageResponse(
       background: "radial-gradient(circle at 85% 10%, rgba(0,255,255,0.22), #080e21 55%)",
       color: "white",
     },
-    box(
-      { alignItems: "center", gap: 16, fontSize: 30 },
-      box(
-        { width: 34, height: 34, border: "2px solid white", borderRadius: 4, alignItems: "center", justifyContent: "center", color: "#00ffff", fontSize: 30 },
-        "+",
-      ),
-      "UnityPlus Networks Limited",
-    ),
+    h("img", { src: logo, width: 289, height: 64 }),
     box(
       { flexDirection: "column", fontSize: 92, lineHeight: 1, letterSpacing: -4 },
       h("span", null, "Privacy,"),

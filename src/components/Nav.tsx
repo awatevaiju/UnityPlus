@@ -107,8 +107,8 @@ export default function Nav() {
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${bar} ${dark ? "text-white" : "on-light text-navy"}`}
     >
       <div className="shell flex h-[var(--nav-h)] items-center justify-between gap-6">
-        <a href="#top" className="relative z-10 text-[1.15rem]" aria-label={`${legal.name.value} — back to top`}>
-          <Wordmark tone={dark ? "dark" : "light"} />
+        <a href="#top" className="relative z-10 -my-1 flex items-center py-1" aria-label={`${legal.name.value} — back to top`}>
+          <Wordmark tone={dark ? "dark" : "light"} className="h-8 sm:h-9" />
         </a>
 
         <nav aria-label="Primary" className="hidden lg:block">
